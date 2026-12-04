@@ -203,38 +203,46 @@ function ProcessSection() {
 }
 
 function TestimonialCards() {
+  const renderCards = (copy: string) =>
+    testimonials.map(({ name, quote }) => (
+      <li key={`${copy}-${name}`} className="w-[min(82vw,300px)] shrink-0 sm:w-[300px]">
+        <article className="card-accent-line group flex h-[21rem] flex-col rounded-2xl border border-brand-border border-t-4 border-t-brand-accent bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/45 hover:shadow-card-hover motion-reduce:transition-none sm:p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="grid size-10 place-items-center rounded-full bg-brand-accent/10 text-brand-accent-ink transition-colors group-hover:bg-brand-accent/15" aria-hidden="true">
+              <Quote size={19} strokeWidth={2} />
+            </span>
+            <span className="rounded-full bg-brand-background-wash px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-accent-ink">
+              Medical billing
+            </span>
+          </div>
+          <blockquote className="flex-1 overflow-hidden text-sm leading-relaxed text-brand-slate sm:text-base">
+            “{quote}”
+          </blockquote>
+          <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eaf4ff] p-3">
+            <span
+              className="grid size-[52px] shrink-0 place-items-center rounded-full bg-brand-accent/10 text-sm font-bold tracking-wide text-brand-accent-ink ring-2 ring-white"
+              aria-hidden="true"
+            >
+              {name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-brand-dark">{name}</p>
+              <p className="mt-0.5 text-xs text-brand-slate">Medical billing client</p>
+            </div>
+          </div>
+        </article>
+      </li>
+    ));
+
   return (
-    <ul className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {testimonials.map(({ name, quote }) => (
-        <li key={name} className="min-w-0">
-          <article className="card-accent-line group flex h-[21rem] flex-col rounded-2xl border border-brand-border border-t-4 border-t-brand-accent bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/45 hover:shadow-card-hover motion-reduce:transition-none sm:p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="grid size-10 place-items-center rounded-full bg-brand-accent/10 text-brand-accent-ink transition-colors group-hover:bg-brand-accent/15" aria-hidden="true">
-                <Quote size={19} strokeWidth={2} />
-              </span>
-              <span className="rounded-full bg-brand-background-wash px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-accent-ink">
-                Medical billing
-              </span>
-            </div>
-            <blockquote className="flex-1 overflow-hidden text-sm leading-relaxed text-brand-slate sm:text-base">
-              “{quote}”
-            </blockquote>
-            <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eaf4ff] p-3">
-              <span
-                className="grid size-[52px] shrink-0 place-items-center rounded-full bg-brand-accent/10 text-sm font-bold tracking-wide text-brand-accent-ink ring-2 ring-white"
-                aria-hidden="true"
-              >
-                {name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-brand-dark">{name}</p>
-                <p className="mt-0.5 text-xs text-brand-slate">Medical billing client</p>
-              </div>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
+    <div className="testimonial-marquee w-full overflow-hidden">
+      <div className="testimonial-marquee-track flex w-max">
+        <ul className="flex gap-4 pr-4">{renderCards("primary")}</ul>
+        <ul className="flex gap-4 pr-4" aria-hidden="true">
+          {renderCards("duplicate")}
+        </ul>
+      </div>
+    </div>
   );
 }
 
