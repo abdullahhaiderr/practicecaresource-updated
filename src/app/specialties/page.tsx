@@ -161,15 +161,15 @@ export default function SpecialtiesPage() {
             {specialties.map(({ slug, name, description, icon: Icon }, index) => (
               <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-brand-border bg-brand-background shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-card-hover motion-reduce:transition-none">
-                  <div className="flex min-h-[5.5rem] items-center gap-4 bg-gradient-to-r from-[#153B58] to-[#176B91] px-5 py-4 text-white sm:min-h-[5.75rem]">
-                    <span className="grid size-11 shrink-0 place-items-center text-white sm:size-12">
+                  <div className="flex min-h-[5.5rem] items-center gap-4 bg-[#EAF4FE] px-5 py-4 text-brand-dark sm:min-h-[5.75rem]">
+                    <span className="grid size-11 shrink-0 place-items-center text-[#176B91] sm:size-12">
                       <Icon
                         className="size-10 sm:size-11"
                         strokeWidth={1.7}
                         aria-hidden="true"
                       />
                     </span>
-                    <h2 className="font-display text-lg font-semibold leading-tight sm:text-xl">
+                    <h2 className="font-display text-lg font-semibold leading-tight text-[#153B58] sm:text-xl">
                       {name}
                     </h2>
                   </div>
