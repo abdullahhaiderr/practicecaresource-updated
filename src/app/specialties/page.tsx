@@ -80,7 +80,7 @@ const specialties = [
     category: "Rehabilitation",
     description:
       "Billing support for therapy visits and ongoing treatment workflows, with attention to authorization details.",
-    icon: Activity,
+    icon: Accessibility,
   },
   {
     slug: "pain-management",
