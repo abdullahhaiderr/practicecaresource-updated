@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   Accessibility,
@@ -185,14 +186,14 @@ export default function SpecialtiesPage() {
                   </div>
 
                   <div className="mt-5 flex items-center justify-between gap-4 border-t border-brand-border pt-4">
-                    <a
+                    <Link
                       href={`/contact?specialty=${slug}`}
                       className="inline-flex items-center gap-2 text-sm font-bold text-brand-accent-ink transition-colors hover:text-brand-accent"
                       aria-label={`Learn more about ${name}`}
                     >
                       Learn More
                       <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1">→</span>
-                    </a>
+                    </Link>
                     <Activity
                       className="size-8 shrink-0 text-brand-accent/80"
                       strokeWidth={1.7}
