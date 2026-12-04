@@ -268,7 +268,7 @@ function TestimonialsSection() {
               </span>
               <span className="min-w-0">
                 <span className="block font-display text-lg font-semibold text-brand-dark sm:text-xl">Share your medical billing experience</span>
-                <span className="mt-0.5 block text-sm text-brand-slate">Send a review for CareSource to review before publishing.</span>
+                <span className="mt-0.5 block text-sm text-brand-slate">Share your experience. Every submission is reviewed before publication.</span>
               </span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-brand-accent-ink">
@@ -279,7 +279,7 @@ function TestimonialsSection() {
           <div className="border-t border-brand-border bg-brand-background px-3 py-3 sm:px-4 sm:py-3">
             <div className="mx-auto w-full max-w-lg">
                 <p className="text-xs leading-relaxed text-brand-slate">
-                  Please share your own experience only and leave out all patient details. Submissions go to CareSource for review; we will contact you to confirm the final wording before it appears on the site.
+                  Please share your own experience only and leave out all patient details. Every submission is reviewed by CareSource before publication.
                 </p>
                 <ReviewSubmissionForm />
             </div>
