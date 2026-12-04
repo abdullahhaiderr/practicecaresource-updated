@@ -58,7 +58,7 @@ function createArticleSchema(article: ResourceArticle) {
     image: [article.coverImage],
     author: {
       "@type": "Person",
-      name: "Irtiza Hassan",
+      name: "Irtaza Hassan",
     },
     publisher: {
       "@type": "Organization",
@@ -154,7 +154,7 @@ function AuthorBox() {
       <div className="grid size-14 shrink-0 place-items-center rounded-full border border-brand-accent/15 bg-brand-peach/60 font-display text-xl font-semibold text-brand-accent-ink" aria-hidden="true">IH</div>
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.13em] text-brand-accent-ink">About the author</p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-brand-dark">Irtiza Hassan</h2>
+        <h2 className="mt-1 font-display text-2xl font-semibold text-brand-dark">Irtaza Hassan</h2>
         <p className="mt-1 text-sm leading-relaxed text-brand-slate">Founder and owner of CareSource. This general resource is for informational purposes and does not replace advice from a qualified professional.</p>
       </div>
     </aside>
