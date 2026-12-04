@@ -6,11 +6,6 @@ export const reviewSubmissionSchema = z.object({
     .trim()
     .min(2, "Enter your name.")
     .max(100, "Name must be 100 characters or fewer."),
-  email: z
-    .string()
-    .trim()
-    .email("Enter a valid email address.")
-    .max(254, "Email address is too long."),
   practiceName: z
     .string()
     .trim()
