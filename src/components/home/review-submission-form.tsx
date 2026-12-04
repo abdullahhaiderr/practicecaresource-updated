@@ -10,8 +10,8 @@ type SubmitStatus =
   | null;
 
 const fieldClass =
-  "mt-1.5 min-h-10 w-full rounded-lg border border-brand-border bg-brand-background px-3 py-2 text-sm text-brand-dark placeholder:text-brand-slate/65 transition-colors focus:border-brand-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/25";
-const labelClass = "block text-sm font-bold text-brand-dark";
+  "mt-1 min-h-9 w-full rounded-md border border-brand-border bg-brand-background px-2.5 py-1.5 text-sm text-brand-dark placeholder:text-brand-slate/65 transition-colors focus:border-brand-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/25";
+const labelClass = "block text-xs font-semibold text-brand-dark";
 
 export function ReviewSubmissionForm() {
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>(null);
@@ -72,8 +72,8 @@ export function ReviewSubmissionForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-4 space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="mt-3 space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="review-full-name">
             Name to display <span aria-hidden="true">*</span>
@@ -102,7 +102,7 @@ export function ReviewSubmissionForm() {
             aria-describedby="review-email-hint"
             className={fieldClass}
           />
-          <p id="review-email-hint" className="mt-2 text-xs leading-relaxed text-brand-slate">
+          <p id="review-email-hint" className="mt-1 text-[11px] leading-relaxed text-brand-slate">
             This stays private and is only used to follow up with you.
           </p>
         </div>
@@ -127,15 +127,15 @@ export function ReviewSubmissionForm() {
           <textarea
             id="review-text"
             name="review"
-            rows={3}
+            rows={2}
             minLength={20}
             maxLength={1200}
             required
             placeholder="Share your own experience with CareSource's medical billing support."
             aria-describedby="review-text-hint"
-            className={fieldClass + " min-h-24 resize-y"}
+            className={fieldClass + " min-h-20 resize-y"}
           />
-          <p id="review-text-hint" className="mt-2 text-sm leading-relaxed text-brand-slate">
+          <p id="review-text-hint" className="mt-1 text-xs leading-relaxed text-brand-slate">
             Please do not include patient names or protected health information.
           </p>
         </div>
