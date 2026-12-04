@@ -282,11 +282,15 @@ function TestimonialsSection() {
               <ChevronDown size={18} className="transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </span>
           </summary>
-          <div className="border-t border-brand-border px-5 py-6 sm:px-7 sm:py-8">
-            <p className="max-w-3xl text-sm leading-relaxed text-brand-slate">
-              Please share your own experience only and leave out all patient details. Submissions go to CareSource for review; we will contact you to confirm the final wording before it appears on the site.
-            </p>
-            <ReviewSubmissionForm />
+          <div className="border-t border-brand-border bg-brand-background-wash/20 px-4 py-6 sm:px-6 sm:py-8">
+            <div className="mx-auto w-full max-w-3xl rounded-2xl border border-brand-border bg-brand-background p-5 shadow-card sm:p-7">
+              <div className="mx-auto max-w-2xl">
+                <p className="text-sm leading-relaxed text-brand-slate">
+                  Please share your own experience only and leave out all patient details. Submissions go to CareSource for review; we will contact you to confirm the final wording before it appears on the site.
+                </p>
+                <ReviewSubmissionForm />
+              </div>
+            </div>
           </div>
         </details>
       </Container>
