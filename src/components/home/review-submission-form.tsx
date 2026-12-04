@@ -10,7 +10,7 @@ type SubmitStatus =
   | null;
 
 const fieldClass =
-  "mt-2 min-h-12 w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 text-brand-dark placeholder:text-brand-slate/65 transition-colors focus:border-brand-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/25";
+  "mt-1.5 min-h-10 w-full rounded-lg border border-brand-border bg-brand-background px-3 py-2 text-sm text-brand-dark placeholder:text-brand-slate/65 transition-colors focus:border-brand-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/25";
 const labelClass = "block text-sm font-bold text-brand-dark";
 
 export function ReviewSubmissionForm() {
@@ -72,8 +72,8 @@ export function ReviewSubmissionForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="mt-4 space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="review-full-name">
             Name to display <span aria-hidden="true">*</span>
@@ -127,13 +127,13 @@ export function ReviewSubmissionForm() {
           <textarea
             id="review-text"
             name="review"
-            rows={4}
+            rows={3}
             minLength={20}
             maxLength={1200}
             required
             placeholder="Share your own experience with CareSource's medical billing support."
             aria-describedby="review-text-hint"
-            className={fieldClass + " min-h-32 resize-y"}
+            className={fieldClass + " min-h-24 resize-y"}
           />
           <p id="review-text-hint" className="mt-2 text-sm leading-relaxed text-brand-slate">
             Please do not include patient names or protected health information.
