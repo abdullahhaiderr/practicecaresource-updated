@@ -170,14 +170,12 @@ export async function POST(request: NextRequest) {
   const { data, error } = await resend.emails.send({
     from: sender,
     to: [recipient],
-    replyTo: parsed.data.email,
     subject: "Medical billing review submission from " + parsed.data.fullName.replace(/[\r\n]+/g, " "),
     text: [
       "New CareSource medical billing review submission — pending approval",
       "",
       "Name: " + parsed.data.fullName,
       "Practice: " + (parsed.data.practiceName || "Not provided"),
-      "Email: " + parsed.data.email,
       "",
       "Review:",
       parsed.data.review,
