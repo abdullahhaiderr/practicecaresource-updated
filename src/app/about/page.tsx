@@ -105,15 +105,15 @@ export default function AboutPage() {
 
       <section id="our-story" className="py-10 sm:py-12 lg:py-16">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          <ScrollReveal className="mx-auto w-full max-w-sm lg:max-w-none">
-            <figure className="relative mx-auto w-full max-w-[28rem] overflow-hidden rounded-3xl border border-brand-border bg-brand-background shadow-card">
-              <div className="relative aspect-[4/5]">
+          <ScrollReveal className="mx-auto flex w-full items-center justify-center lg:h-full">
+            <figure className="relative mx-auto w-full max-w-[23rem] overflow-hidden rounded-3xl border border-brand-border bg-brand-background shadow-card">
+              <div className="relative aspect-square">
                 <Image
                   src="/founders/irteza-hassan.webp"
                   alt="Irteza Hassan, Founder and Owner of CareSource"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  sizes="(max-width: 1024px) 100vw, 36vw"
                   className="object-cover object-[center_18%]"
                 />
               </div>
