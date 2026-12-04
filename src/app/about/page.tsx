@@ -97,7 +97,7 @@ export default function AboutPage() {
         primaryAction={{ label: "Book a Free Audit", href: "/contact" }}
         secondaryAction={{ label: "Meet the founder", href: "#our-story" }}
         facts={[
-          { title: "Irteza Hassan", detail: "Founder & Owner" },
+          { title: "Irtaza Hassan", detail: "Founder & Owner" },
           { title: "Scope agreed", detail: "Directly with each practice" },
           { title: "US healthcare providers", detail: "Billing and practice support" },
         ]}
@@ -110,7 +110,7 @@ export default function AboutPage() {
               <div className="relative aspect-square overflow-hidden bg-brand-background-wash">
                 <Image
                   src="/founders/irteza-hassan.webp"
-                  alt="Irteza Hassan, Founder and Owner of CareSource"
+                  alt="Irtaza Hassan, Founder and Owner of CareSource"
                   fill
                   priority
                   sizes="(max-width: 1024px) min(100vw, 320px), 320px"
@@ -119,7 +119,7 @@ export default function AboutPage() {
               </div>
               <figcaption className="flex min-h-[4.25rem] items-center justify-between border-t border-brand-border px-5 py-3.5">
                 <div>
-                  <p className="font-display text-base font-bold text-brand-dark">Irteza Hassan</p>
+                  <p className="font-display text-base font-bold text-brand-dark">Irtaza Hassan</p>
                   <p className="mt-0.5 text-sm text-brand-slate">Founder &amp; Owner</p>
                 </div>
                 <span className="h-9 w-1 rounded-full bg-brand-accent" aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function AboutPage() {
               description="CareSource brings medical billing and related practice support under one roof for US healthcare providers."
             />
             <p className="mt-6 text-base leading-relaxed text-brand-slate sm:text-lg">
-              Irteza Hassan is the owner of CareSource. The business supports
+              Irtaza Hassan is the owner of CareSource. The business supports
               practices with medical billing, credentialing, administrative
               coordination, and digital services, with the scope agreed
               directly with each practice.
