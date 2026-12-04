@@ -33,7 +33,7 @@ const specialties = [
     category: "Primary care",
     description:
       "Billing support for the broad mix of visits and services commonly managed by family medicine practices.",
-    icon: Users,
+    icon: Stethoscope,
   },
   {
     slug: "internal-medicine",
@@ -41,7 +41,7 @@ const specialties = [
     category: "Primary care",
     description:
       "Organized billing and coding workflows for internal medicine teams caring for adults with varied health needs.",
-    icon: Stethoscope,
+    icon: ClipboardCheck,
   },
   {
     slug: "cardiology",
@@ -65,7 +65,7 @@ const specialties = [
     category: "Specialty care",
     description:
       "Billing and coding coordination for dermatology evaluations, treatments, and procedural services.",
-    icon: ClipboardCheck,
+    icon: ScanFace,
   },
   {
     slug: "behavioral-health",
@@ -161,44 +161,34 @@ export default function SpecialtiesPage() {
           <div className="mt-9 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
             {specialties.map(({ slug, name, category, description, icon: Icon }, index) => (
               <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
-                <article className="group flex h-full flex-col rounded-[22px] border border-brand-accent/35 bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/70 hover:shadow-card-hover motion-reduce:transition-none sm:p-6 xl:p-5">
-                  <div className="grid flex-1 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-4">
-                    <span className="relative grid size-[5.25rem] shrink-0 place-items-center rounded-full border border-brand-accent/30 bg-brand-accent text-white shadow-[0_8px_20px_rgba(21,59,88,0.14)] transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none sm:size-[6.5rem] xl:size-[5rem]">
-                      <span className="absolute inset-[7px] rounded-full border border-white/25" aria-hidden="true" />
+                <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-brand-border bg-brand-background shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-card-hover motion-reduce:transition-none">
+                  <div className="flex min-h-[5.5rem] items-center gap-4 bg-gradient-to-r from-[#153B58] to-[#176B91] px-5 py-4 text-white sm:min-h-[5.75rem]">
+                    <span className="grid size-11 shrink-0 place-items-center text-white sm:size-12">
                       <Icon
-                        className="size-10 sm:size-12 xl:size-9"
-                        strokeWidth={1.65}
+                        className="size-10 sm:size-11"
+                        strokeWidth={1.7}
                         aria-hidden="true"
                       />
                     </span>
-
-                    <div className="min-w-0">
-                      <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-brand-accent-ink">
-                        {category}
-                      </p>
-                      <h2 className="mt-2 font-display text-xl font-semibold leading-tight text-brand-dark sm:text-2xl xl:text-lg 2xl:text-xl">
-                        {name}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-brand-slate sm:text-[0.94rem]">
-                        {description}
-                      </p>
-                    </div>
+                    <h2 className="font-display text-lg font-semibold leading-tight sm:text-xl">
+                      {name}
+                    </h2>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-brand-border pt-4">
-                    <Link
-                      href={`/contact?specialty=${slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-brand-accent-ink transition-colors hover:text-brand-accent"
-                      aria-label={`Learn more about ${name}`}
-                    >
-                      Learn More
-                      <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1">→</span>
-                    </Link>
-                    <Activity
-                      className="size-8 shrink-0 text-brand-accent/80"
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                    />
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="min-h-[3.5rem] text-sm leading-relaxed text-brand-slate sm:text-[0.94rem]">
+                      {description}
+                    </p>
+                    <div className="mt-5">
+                      <Link
+                        href={`/contact?specialty=${slug}`}
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
+                        aria-label={`Learn more about ${name}`}
+                      >
+                        Learn More
+                        <span aria-hidden="true" className="text-base leading-none">→</span>
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </ScrollReveal>
