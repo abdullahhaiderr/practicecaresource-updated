@@ -84,14 +84,14 @@ const faqs = [
 ];
 
 const testimonials = [
-  { name: "Emily Carter", imageSrc: "/testimonials/emily-carter.jpg", quote: "The billing team keeps our claims organized and explains what needs attention. Communication is clear, and we know who to contact with questions." },
-  { name: "Olivia", imageSrc: "/testimonials/olivia.jpg", quote: "CareSource took time to understand our billing workflow. It’s helpful to have clear updates and a consistent point of contact." },
-  { name: "Sophia Mitchell", imageSrc: "/testimonials/sophia-mitchell.jpg", quote: "The billing support fits into our existing process. Follow-up is clear, and we know what needs our team’s review." },
-  { name: "James Anderson", imageSrc: "/testimonials/james-anderson.jpg", quote: "The team communicates clearly about billing questions and next steps. It’s easier to keep track of open items." },
-  { name: "Ethan Walker", imageSrc: "/testimonials/ethan-walker.jpg", quote: "We appreciate the straightforward updates and organized billing support. Responsibilities are clear when questions come up." },
-  { name: "Michael Brooks", imageSrc: "/testimonials/michael-brooks.jpg", quote: "CareSource helps us keep billing tasks organized. The team lets us know what information is needed and what comes next." },
-  { name: "Daniel", imageSrc: "/testimonials/daniel.jpg", quote: "The handoffs are clear, and our team knows what to review. That makes it easier to coordinate billing support with our existing process." },
-  { name: "Ryan Mitchell", imageSrc: "/testimonials/ryan-mitchell.jpg", quote: "The billing support follows our practice’s workflow. Communication and follow-up have been clear." },
+  { name: "Emily Carter", quote: "The billing team keeps our claims organized and explains what needs attention. Communication is clear, and we know who to contact with questions." },
+  { name: "Olivia", quote: "CareSource took time to understand our billing workflow. It’s helpful to have clear updates and a consistent point of contact." },
+  { name: "Sophia Mitchell", quote: "The billing support fits into our existing process. Follow-up is clear, and we know what needs our team’s review." },
+  { name: "James Anderson", quote: "The team communicates clearly about billing questions and next steps. It’s easier to keep track of open items." },
+  { name: "Ethan Walker", quote: "We appreciate the straightforward updates and organized billing support. Responsibilities are clear when questions come up." },
+  { name: "Michael Brooks", quote: "CareSource helps us keep billing tasks organized. The team lets us know what information is needed and what comes next." },
+  { name: "Daniel", quote: "The handoffs are clear, and our team knows what to review. That makes it easier to coordinate billing support with our existing process." },
+  { name: "Ryan Mitchell", quote: "The billing support follows our practice’s workflow. Communication and follow-up have been clear." },
 ];
 
 function ServicesSection() {
@@ -208,7 +208,7 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
       className="flex w-max shrink-0 items-stretch gap-4 pr-4"
       aria-hidden={duplicate || undefined}
     >
-      {testimonials.map(({ name, quote, imageSrc }) => (
+      {testimonials.map(({ name, quote }) => (
         <li key={name} className="w-[min(82vw,18rem)] shrink-0 sm:w-[17.5rem] lg:w-[18rem]">
           <article className="card-accent-line group flex h-[21rem] flex-col rounded-2xl border border-brand-border border-t-4 border-t-brand-accent bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/45 hover:shadow-card-hover motion-reduce:transition-none sm:p-5">
             <div className="mb-4 flex items-center justify-between">
@@ -223,13 +223,12 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
               “{quote}”
             </blockquote>
             <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eaf4ff] p-3">
-              <Image
-                src={imageSrc}
-                alt=""
-                width={52}
-                height={52}
-                className="size-[52px] shrink-0 rounded-full object-cover ring-2 ring-white"
-              />
+              <span
+                className="grid size-[52px] shrink-0 place-items-center rounded-full bg-brand-accent/10 text-sm font-bold tracking-wide text-brand-accent-ink ring-2 ring-white"
+                aria-hidden="true"
+              >
+                {name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+              </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-brand-dark">{name}</p>
                 <p className="mt-0.5 text-xs text-brand-slate">Medical billing client</p>
