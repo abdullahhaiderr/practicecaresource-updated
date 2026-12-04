@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import {
+  Accessibility,
   Activity,
   BarChart3,
   Bone,
   Brain,
   ClipboardCheck,
   FileText,
+  HandHeart,
   HeartPulse,
+  ScanFace,
   Stethoscope,
   Users,
 } from "lucide-react";
@@ -24,6 +27,7 @@ export const metadata: Metadata = {
 
 const specialties = [
   {
+    slug: "family-practice",
     name: "Family Practice",
     category: "Primary care",
     description:
@@ -31,6 +35,7 @@ const specialties = [
     icon: Users,
   },
   {
+    slug: "internal-medicine",
     name: "Internal Medicine",
     category: "Primary care",
     description:
@@ -38,6 +43,7 @@ const specialties = [
     icon: Stethoscope,
   },
   {
+    slug: "cardiology",
     name: "Cardiology",
     category: "Specialty care",
     description:
@@ -45,6 +51,7 @@ const specialties = [
     icon: HeartPulse,
   },
   {
+    slug: "orthopedics",
     name: "Orthopedics",
     category: "Specialty care",
     description:
@@ -52,6 +59,7 @@ const specialties = [
     icon: Bone,
   },
   {
+    slug: "dermatology",
     name: "Dermatology",
     category: "Specialty care",
     description:
@@ -59,6 +67,7 @@ const specialties = [
     icon: ClipboardCheck,
   },
   {
+    slug: "behavioral-health",
     name: "Behavioral Health",
     category: "Behavioral care",
     description:
@@ -66,6 +75,7 @@ const specialties = [
     icon: Brain,
   },
   {
+    slug: "physical-therapy",
     name: "Physical Therapy",
     category: "Rehabilitation",
     description:
@@ -73,11 +83,12 @@ const specialties = [
     icon: Activity,
   },
   {
+    slug: "pain-management",
     name: "Pain Management",
     category: "Specialty care",
     description:
       "Claim, coding, and follow-up support for pain management services and their related documentation.",
-    icon: FileText,
+    icon: HandHeart,
   },
 ];
 
@@ -146,27 +157,48 @@ export default function SpecialtiesPage() {
             />
           </ScrollReveal>
 
-          <div className="mt-8 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {specialties.map(({ name, category, description, icon: Icon }, index) => (
-              <ScrollReveal key={name} delay={index * 0.04} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[18px] border border-brand-border bg-brand-background p-6 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-brand-accent/50 hover:shadow-card-hover motion-reduce:transition-none before:absolute before:inset-x-0 before:top-0 before:h-1 before:origin-left before:scale-x-0 before:bg-brand-accent before:transition-transform before:duration-500 group-hover:before:scale-x-100">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="grid size-12 place-items-center rounded-xl border border-brand-accent/15 bg-brand-peach/65 text-brand-accent-ink shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none">
-                      <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
+          <div className="mt-9 grid auto-rows-fr gap-5 lg:grid-cols-2 lg:gap-6">
+            {specialties.map(({ slug, name, category, description, icon: Icon }, index) => (
+              <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
+                <article className="group flex h-full flex-col rounded-[22px] border border-brand-accent/35 bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/70 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+                  <div className="grid flex-1 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
+                    <span className="relative grid size-[5.25rem] shrink-0 place-items-center rounded-full border border-brand-accent/30 bg-brand-accent text-white shadow-[0_8px_20px_rgba(21,59,88,0.14)] transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none sm:size-[6.5rem]">
+                      <span className="absolute inset-[7px] rounded-full border border-white/25" aria-hidden="true" />
+                      <Icon
+                        className="size-10 sm:size-12"
+                        strokeWidth={1.65}
+                        aria-hidden="true"
+                      />
                     </span>
-                    <span className="font-display text-2xl font-semibold leading-none text-brand-accent/35">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+
+                    <div className="min-w-0">
+                      <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-brand-accent-ink">
+                        {category}
+                      </p>
+                      <h2 className="mt-2 font-display text-xl font-semibold leading-tight text-brand-dark sm:text-2xl">
+                        {name}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-brand-slate sm:text-[0.94rem]">
+                        {description}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-5 text-[0.68rem] font-extrabold uppercase tracking-[0.15em] text-brand-accent-ink">
-                    {category}
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-brand-dark">
-                    {name}
-                  </h2>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-slate sm:text-[0.94rem]">
-                    {description}
-                  </p>
+
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-brand-border pt-4">
+                    <a
+                      href={`/contact?specialty=${slug}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-brand-accent-ink transition-colors hover:text-brand-accent"
+                      aria-label={`Learn more about ${name}`}
+                    >
+                      Learn More
+                      <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-hover:translate-x-1">→</span>
+                    </a>
+                    <Activity
+                      className="size-8 shrink-0 text-brand-accent/80"
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </div>
                 </article>
               </ScrollReveal>
             ))}
