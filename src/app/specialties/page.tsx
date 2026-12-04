@@ -158,15 +158,15 @@ export default function SpecialtiesPage() {
             />
           </ScrollReveal>
 
-          <div className="mt-9 grid auto-rows-fr gap-5 lg:grid-cols-2 lg:gap-6">
+          <div className="mt-9 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
             {specialties.map(({ slug, name, category, description, icon: Icon }, index) => (
               <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
-                <article className="group flex h-full flex-col rounded-[22px] border border-brand-accent/35 bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/70 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
-                  <div className="grid flex-1 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
-                    <span className="relative grid size-[5.25rem] shrink-0 place-items-center rounded-full border border-brand-accent/30 bg-brand-accent text-white shadow-[0_8px_20px_rgba(21,59,88,0.14)] transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none sm:size-[6.5rem]">
+                <article className="group flex h-full flex-col rounded-[22px] border border-brand-accent/35 bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/70 hover:shadow-card-hover motion-reduce:transition-none sm:p-6 xl:p-5">
+                  <div className="grid flex-1 grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-4">
+                    <span className="relative grid size-[5.25rem] shrink-0 place-items-center rounded-full border border-brand-accent/30 bg-brand-accent text-white shadow-[0_8px_20px_rgba(21,59,88,0.14)] transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none sm:size-[6.5rem] xl:size-[5rem]">
                       <span className="absolute inset-[7px] rounded-full border border-white/25" aria-hidden="true" />
                       <Icon
-                        className="size-10 sm:size-12"
+                        className="size-10 sm:size-12 xl:size-9"
                         strokeWidth={1.65}
                         aria-hidden="true"
                       />
@@ -176,7 +176,7 @@ export default function SpecialtiesPage() {
                       <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-brand-accent-ink">
                         {category}
                       </p>
-                      <h2 className="mt-2 font-display text-xl font-semibold leading-tight text-brand-dark sm:text-2xl">
+                      <h2 className="mt-2 font-display text-xl font-semibold leading-tight text-brand-dark sm:text-2xl xl:text-lg 2xl:text-xl">
                         {name}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-brand-slate sm:text-[0.94rem]">
