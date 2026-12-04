@@ -202,14 +202,11 @@ function ProcessSection() {
   );
 }
 
-function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
+function TestimonialCards() {
   return (
-    <ul
-      className="flex w-max shrink-0 items-stretch gap-4 pr-4"
-      aria-hidden={duplicate || undefined}
-    >
+    <ul className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {testimonials.map(({ name, quote }) => (
-        <li key={name} className="w-[min(82vw,18rem)] shrink-0 sm:w-[17.5rem] lg:w-[18rem]">
+        <li key={name} className="min-w-0">
           <article className="card-accent-line group flex h-[21rem] flex-col rounded-2xl border border-brand-border border-t-4 border-t-brand-accent bg-brand-background p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/45 hover:shadow-card-hover motion-reduce:transition-none sm:p-5">
             <div className="mb-4 flex items-center justify-between">
               <span className="grid size-10 place-items-center rounded-full bg-brand-accent/10 text-brand-accent-ink transition-colors group-hover:bg-brand-accent/15" aria-hidden="true">
@@ -253,17 +250,7 @@ function TestimonialsSection() {
             className="mb-7 sm:mb-9"
           />
         </ScrollReveal>
-        <div
-          className="testimonial-marquee -mx-2 overflow-hidden px-2"
-          role="region"
-          aria-label="Scrolling medical billing testimonials"
-          tabIndex={0}
-        >
-          <div className="testimonial-marquee-track flex w-max py-2">
-            <TestimonialCards />
-            <TestimonialCards duplicate />
-          </div>
-        </div>
+        <TestimonialCards />
 
         <details className="group mt-8 overflow-hidden rounded-2xl border border-brand-border bg-brand-background shadow-card transition-shadow open:shadow-card-hover">
           <summary className="flex min-h-[5.25rem] cursor-pointer list-none items-center justify-between gap-4 bg-brand-background-wash/40 px-5 py-4 transition-colors hover:bg-brand-background-wash/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent-ink sm:px-7 [&::-webkit-details-marker]:hidden">
@@ -281,14 +268,12 @@ function TestimonialsSection() {
               <ChevronDown size={18} className="transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </span>
           </summary>
-          <div className="border-t border-brand-border bg-brand-background-wash/20 px-4 py-6 sm:px-6 sm:py-8">
-            <div className="mx-auto w-full max-w-3xl rounded-2xl border border-brand-border bg-brand-background p-5 shadow-card sm:p-7">
-              <div className="mx-auto max-w-2xl">
+          <div className="border-t border-brand-border bg-brand-background-wash/20 px-5 py-5 sm:px-8 sm:py-6">
+            <div className="mx-auto w-full max-w-2xl">
                 <p className="text-sm leading-relaxed text-brand-slate">
                   Please share your own experience only and leave out all patient details. Submissions go to CareSource for review; we will contact you to confirm the final wording before it appears on the site.
                 </p>
                 <ReviewSubmissionForm />
-              </div>
             </div>
           </div>
         </details>
