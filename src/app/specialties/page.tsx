@@ -12,7 +12,6 @@ import {
   HeartPulse,
   ScanFace,
   Stethoscope,
-  Users,
 } from "lucide-react";
 import { Button } from "@/components/button";
 import { Container } from "@/components/container";
@@ -159,7 +158,7 @@ export default function SpecialtiesPage() {
           </ScrollReveal>
 
           <div className="mt-9 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
-            {specialties.map(({ slug, name, category, description, icon: Icon }, index) => (
+            {specialties.map(({ slug, name, description, icon: Icon }, index) => (
               <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-brand-border bg-brand-background shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-card-hover motion-reduce:transition-none">
                   <div className="flex min-h-[5.5rem] items-center gap-4 bg-gradient-to-r from-[#153B58] to-[#176B91] px-5 py-4 text-white sm:min-h-[5.75rem]">
