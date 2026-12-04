@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -96,7 +97,7 @@ export default function AboutPage() {
         primaryAction={{ label: "Book a Free Audit", href: "/contact" }}
         secondaryAction={{ label: "Meet the founder", href: "#our-story" }}
         facts={[
-          { title: "Irtiza Hassan", detail: "Founder & Owner" },
+          { title: "Irteza Hassan", detail: "Founder & Owner" },
           { title: "Scope agreed", detail: "Directly with each practice" },
           { title: "US healthcare providers", detail: "Billing and practice support" },
         ]}
@@ -105,21 +106,18 @@ export default function AboutPage() {
       <section id="our-story" className="py-10 sm:py-12 lg:py-16">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <ScrollReveal className="mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="relative overflow-hidden rounded-3xl border border-brand-border bg-brand-background-wash p-6 text-brand-dark shadow-card sm:p-8">
-              <div className="absolute -right-12 -top-12 size-48 rounded-full border border-brand-accent/35" aria-hidden="true" />
-              <div className="relative">
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-accent">Practice support</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold leading-tight">Services shaped around your workflow</h2>
-                <ul className="mt-6 space-y-3 text-sm font-semibold text-brand-slate">
-                  {["Medical billing", "Credentialing & enrollment", "AR and denial follow-up", "Administrative and digital support"].map((service) => (
-                    <li key={service} className="flex items-center gap-3">
-                      <Check size={17} className="shrink-0 text-brand-accent" aria-hidden="true" />
-                      {service}
-                    </li>
-                  ))}
-                </ul>
+            <figure className="relative mx-auto w-full max-w-[28rem] overflow-hidden rounded-3xl border border-brand-border bg-brand-background shadow-card">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/founders/irteza-hassan.webp"
+                  alt="Irteza Hassan, Founder and Owner of CareSource"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[center_18%]"
+                />
               </div>
-            </div>
+            </figure>
           </ScrollReveal>
 
           <ScrollReveal>
@@ -129,13 +127,13 @@ export default function AboutPage() {
               description="CareSource brings medical billing and related practice support under one roof for US healthcare providers."
             />
             <p className="mt-6 text-base leading-relaxed text-brand-slate sm:text-lg">
-              Irtiza Hassan is the owner of CareSource. The business supports
+              Irteza Hassan is the owner of CareSource. The business supports
               practices with medical billing, credentialing, administrative
               coordination, and digital services, with the scope agreed
               directly with each practice.
             </p>
             <p className="mt-5 text-sm font-semibold text-brand-dark">
-              Irtiza Hassan{" "}
+              Irteza Hassan{" "}
               <span className="font-normal text-brand-slate">· Founder &amp; Owner</span>
             </p>
           </ScrollReveal>
