@@ -105,18 +105,27 @@ export default function AboutPage() {
 
       <section id="our-story" className="py-10 sm:py-12 lg:py-16">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          <ScrollReveal className="mx-auto flex w-full items-center justify-center lg:h-full">
-            <figure className="relative mx-auto w-full max-w-[23rem] overflow-hidden rounded-3xl border border-brand-border bg-brand-background shadow-card">
-              <div className="relative aspect-square">
+          <ScrollReveal className="mx-auto w-full max-w-[21rem] lg:mx-0">
+            <figure className="overflow-hidden rounded-3xl border border-brand-border bg-brand-background shadow-card">
+              <div className="relative aspect-square overflow-hidden bg-brand-background-wash">
                 <Image
                   src="/founders/irteza-hassan.webp"
                   alt="Irteza Hassan, Founder and Owner of CareSource"
-                  fill
+                  width={1023}
+                  height={1537}
                   priority
-                  sizes="(max-width: 1024px) 100vw, 36vw"
-                  className="object-cover object-[center_18%]"
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 336px"
+                  className="block h-full w-full object-cover object-[center_12%]"
                 />
               </div>
+              <figcaption className="flex min-h-[4.25rem] items-center justify-between border-t border-brand-border px-5 py-3.5">
+                <div>
+                  <p className="font-display text-base font-bold text-brand-dark">Irteza Hassan</p>
+                  <p className="mt-0.5 text-sm text-brand-slate">Founder &amp; Owner</p>
+                </div>
+                <span className="h-9 w-1 rounded-full bg-brand-accent" aria-hidden="true" />
+              </figcaption>
             </figure>
           </ScrollReveal>
 
@@ -131,10 +140,6 @@ export default function AboutPage() {
               practices with medical billing, credentialing, administrative
               coordination, and digital services, with the scope agreed
               directly with each practice.
-            </p>
-            <p className="mt-5 text-sm font-semibold text-brand-dark">
-              Irteza Hassan{" "}
-              <span className="font-normal text-brand-slate">· Founder &amp; Owner</span>
             </p>
           </ScrollReveal>
         </Container>
