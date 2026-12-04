@@ -11,6 +11,7 @@ export type SiteLink = {
 export const navigationLinks: SiteLink[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Specialties", href: "/specialties" },
   { label: "About", href: "/about" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
