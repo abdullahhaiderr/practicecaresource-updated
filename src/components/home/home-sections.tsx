@@ -252,7 +252,7 @@ function TestimonialsSection() {
         </ScrollReveal>
         <TestimonialCards />
 
-        <details className="group mx-auto mt-6 w-full max-w-3xl overflow-hidden rounded-xl border border-brand-border bg-brand-background shadow-sm transition-shadow open:shadow-sm">
+        <details className="group mx-auto mt-6 w-full max-w-2xl overflow-hidden rounded-xl border border-brand-border bg-brand-background shadow-sm transition-shadow open:shadow-sm">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 bg-brand-background-wash/40 px-4 py-3 transition-colors hover:bg-brand-background-wash/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent-ink sm:px-5 [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-brand-accent/15 bg-brand-peach/65 text-brand-accent-ink shadow-sm" aria-hidden="true">
@@ -268,8 +268,8 @@ function TestimonialsSection() {
               <ChevronDown size={18} className="transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </span>
           </summary>
-          <div className="border-t border-brand-border bg-brand-background px-4 py-4 sm:px-5 sm:py-4">
-            <div className="mx-auto w-full max-w-xl">
+          <div className="border-t border-brand-border bg-brand-background px-3 py-3 sm:px-4 sm:py-3">
+            <div className="mx-auto w-full max-w-lg">
                 <p className="text-xs leading-relaxed text-brand-slate">
                   Please share your own experience only and leave out all patient details. Submissions go to CareSource for review; we will contact you to confirm the final wording before it appears on the site.
                 </p>
