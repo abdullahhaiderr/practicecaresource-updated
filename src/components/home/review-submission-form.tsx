@@ -26,7 +26,6 @@ export function ReviewSubmissionForm() {
     const formData = new FormData(form);
     const values = {
       fullName: String(formData.get("fullName") ?? ""),
-      email: String(formData.get("email") ?? ""),
       practiceName: String(formData.get("practiceName") ?? ""),
       review: String(formData.get("review") ?? ""),
       consent: formData.get("consent") === "on",
@@ -88,25 +87,6 @@ export function ReviewSubmissionForm() {
           />
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor="review-email">
-            Email for follow-up <span aria-hidden="true">*</span>
-          </label>
-          <input
-            id="review-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            required
-            aria-describedby="review-email-hint"
-            className={fieldClass}
-          />
-          <p id="review-email-hint" className="mt-1 text-[11px] leading-relaxed text-brand-slate">
-            This stays private and is only used to follow up with you.
-          </p>
-        </div>
-
         <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="review-practice">
             Practice name <span className="font-normal text-brand-slate">(optional)</span>
@@ -161,7 +141,7 @@ export function ReviewSubmissionForm() {
           className="mt-1 size-5 shrink-0 rounded border-brand-border accent-brand-accent-ink focus-visible:ring-2 focus-visible:ring-brand-accent-ink"
         />
         <label htmlFor="review-consent" className="text-sm leading-relaxed text-brand-dark">
-          This review reflects my own experience, and CareSource may contact me to confirm the wording before publishing it.
+          I confirm this review reflects my own experience and contains no patient information. I understand it will be reviewed before publication.
         </label>
       </div>
 
