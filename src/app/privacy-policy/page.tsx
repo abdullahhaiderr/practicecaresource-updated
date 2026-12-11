@@ -17,13 +17,13 @@ export default function PrivacyPolicyPage() {
         {
           title: "Information you provide",
           content: <>
-            <p>When you send a contact request, the website may receive your name, practice name, work email, phone number, specialty, service of interest, and message. When you submit a testimonial for review, it may receive your name, email address, practice name, and review text.</p>
+            <p>When you send a contact request, the website may receive your name, practice name, work email, phone number, specialty, service of interest, and message. The review form receives your name, optional practice name, review text, and confirmation that the submission reflects your own experience. The review form does not ask for an email address or phone number.</p>
             <p>Please do not include patient names, medical records, diagnoses, insurance details, or other protected health information in these public website forms. They are not patient portals or secure channels for exchanging patient information.</p>
           </>,
         },
         {
           title: "How information is used",
-          content: <p>Information submitted through the forms is used to respond to practice inquiries, discuss requested services, follow up about a submitted review, operate the website, and protect the forms from spam or abuse. The website does not use submitted information for targeted advertising.</p>,
+          content: <p>Information submitted through the forms is used to respond to practice inquiries, discuss requested services, review submitted feedback for possible publication, operate the website, and protect the forms from spam or abuse. The website does not use submitted information for targeted advertising.</p>,
         },
         {
           title: "Service providers and sharing",
