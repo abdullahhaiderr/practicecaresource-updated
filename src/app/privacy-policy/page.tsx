@@ -5,6 +5,7 @@ import { footerContact } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Learn how Practice Care Source handles information submitted through this website.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/privacy-policy", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 export default function PrivacyPolicyPage() {

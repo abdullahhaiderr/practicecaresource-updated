@@ -61,7 +61,7 @@ export function ServiceCard({
           />
           <span
             className={
-              "absolute bottom-3 right-4 z-10 grid place-items-center rounded-full border border-[#d7e6fb] bg-[#eaf2ff] text-brand-accent-ink shadow-md ring-2 ring-brand-background transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 motion-reduce:transition-none " +
+              "absolute bottom-3 right-4 z-10 grid place-items-center rounded-full border border-brand-border bg-brand-peach text-brand-accent-ink shadow-md ring-2 ring-brand-background transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 motion-reduce:transition-none " +
               (compact ? "size-10" : "size-12")
             }
             aria-hidden="true"

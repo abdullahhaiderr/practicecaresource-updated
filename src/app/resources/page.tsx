@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       "Explore practical resources about medical billing, credentialing, denials, AR follow-up, and practice support.",
     type: "website",
   },
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/resources", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const resourceCards = resourceArticles.map((article) => ({

@@ -1,35 +1,53 @@
-# CareSource
+# PracticeCareSource
 
-This is the medical billing website which I am building for my client.
+A Next.js App Router website for PracticeCareSource, providing medical billing and revenue-cycle support information for healthcare practices.
 
-## Sprint 1 — Part A: Foundation
+## Development
 
-This repository currently contains the design foundation and reusable components. The Home hero and remaining Home sections are intentionally deferred to Parts B and C.
+- Node.js 20.9 or newer
+- npm
 
-## Stack
+```bash
+npm ci
+npm run dev
+```
 
-- Next.js App Router with TypeScript
-- Tailwind CSS design tokens
-- Framer Motion with reduced-motion support
-- lucide-react icons
-- Next Image for local and approved remote images
+## Verification
 
-## Getting started
+```bash
+npm run typecheck
+npm run build
+```
 
-Use Node.js 20 or newer, then run `npm install` and `npm run dev`.
+## Contact form email
 
-## Project structure
+Contact and review notifications are sent by the server to **info@practicecaresource.com**.
 
-- `src/app/`: App Router layout, global styles, and the temporary Home placeholder
-- `src/components/`: reusable layout, navigation, motion, and service components
-- `src/lib/site.ts`: navigation and service content
-- `public/logo.png`: supplied, unmodified CareSource logo
-- `docs/motion-guidelines.md`: motion and accessibility rules
+Required server-only variables:
 
-## Brand system
+- `RESEND_API_KEY`: Resend API key.
+- `CONTACT_FROM_EMAIL`: sender address verified with Resend.
 
-Authoritative colors are orange `#FF771C`, warm cream `#F5EDE0`, dark `#161311`, and slate `#546877`. Derived shades are documented in Tailwind tokens. Orange buttons use dark text for contrast.
+The recipient is fixed in both API routes to `info@practicecaresource.com`. The legacy `CONTACT_TO_EMAIL` variable is documented for clarity but is not read by the API, so a stale environment value cannot redirect submissions.
 
-## Sprint boundaries
+A successful form response means Resend accepted the email request. Confirm actual inbox delivery with a test submission before announcing production readiness.
 
-Part A provides the design foundation and shared components. Build the Home hero only after Part B is requested, then add the remaining Home sections in Part C. Services, About, Resources, and Contact remain placeholders; no Sprint 2 pages are included.
+## Canonical URL, robots and sitemap
+
+Set `NEXT_PUBLIC_SITE_URL` only after the official production domain, DNS, HTTPS and Vercel domain assignment have been verified. Canonical metadata and the sitemap use this value. Preview deployments are blocked from indexing by the robots route. When the site URL is not configured, the sitemap intentionally returns no URLs rather than publishing preview or placeholder URLs.
+
+## Theme system
+
+The approved site-wide navy, blue and powder-blue palette is controlled by CSS variables in `src/app/globals.css` and Tailwind brand tokens in `tailwind.config.ts`. Keep component colors connected to those shared tokens.
+
+## Main project areas
+
+- `src/app/`: public routes, metadata and API endpoints.
+- `src/components/`: shared UI and page components.
+- `src/data/`: service and resource content.
+- `src/lib/`: site configuration and form schemas.
+- `public/`: supplied logo, founder portrait and approved image assets.
+
+## Deployment safety
+
+All implementation work is made directly on `main`. Automatic Vercel Git deployments for `main` are held by `vercel.json` while the site is reviewed. Do not remove the hold or deploy until the owner approves release.

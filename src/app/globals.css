@@ -4,17 +4,17 @@
 
 :root {
   color-scheme: light;
-  --cs-accent: 6 83 199;
-  --cs-accent-hover: 5 65 158;
-  --cs-accent-ink: 7 48 116;
+  --cs-accent: 23 107 145;
+  --cs-accent-hover: 18 90 123;
+  --cs-accent-ink: 21 59 88;
   --cs-background: 255 255 255;
-  --cs-background-wash: 248 251 252;
-  --cs-dark: 22 19 17;
-  --cs-dark-soft: 39 34 30;
-  --cs-slate: 84 104 119;
-  --cs-slate-light: 110 126 138;
-  --cs-border: 220 230 232;
-  --cs-peach: 217 241 244;
+  --cs-background-wash: 244 248 250;
+  --cs-dark: 36 55 70;
+  --cs-dark-soft: 21 59 88;
+  --cs-slate: 102 119 136;
+  --cs-slate-light: 132 148 163;
+  --cs-border: 227 234 240;
+  --cs-peach: 234 244 254;
 }
 
 * {
@@ -157,12 +157,12 @@ img {
 }
 
 @keyframes service-spotlight-bulb-on {
-  0% { opacity: 0.25; background-color: #f7d58e; box-shadow: none; }
-  48% { opacity: 1; background-color: #fff0c8; box-shadow: 0 0 16px rgb(255 198 91 / 0.7); }
-  57% { opacity: 0.4; background-color: #e5ae4d; box-shadow: none; }
-  72% { opacity: 1; background-color: #fff1cc; box-shadow: 0 0 18px rgb(255 198 91 / 0.75); }
-  82% { opacity: 0.62; background-color: #edc36f; box-shadow: 0 0 7px rgb(255 198 91 / 0.38); }
-  100% { opacity: 1; background-color: #ffe3a3; box-shadow: 0 0 15px rgb(255 198 91 / 0.58); }
+  0% { opacity: 0.25; background-color: #EAF4FE; box-shadow: none; }
+  48% { opacity: 1; background-color: #FFFFFF; box-shadow: 0 0 16px rgb(23 107 145 / 0.28); }
+  57% { opacity: 0.4; background-color: #D9EAF5; box-shadow: none; }
+  72% { opacity: 1; background-color: #FFFFFF; box-shadow: 0 0 18px rgb(23 107 145 / 0.32); }
+  82% { opacity: 0.62; background-color: #DCEAF5; box-shadow: 0 0 7px rgb(23 107 145 / 0.18); }
+  100% { opacity: 1; background-color: #EAF4FE; box-shadow: 0 0 15px rgb(255 198 91 / 0.58); }
 }
 
 .service-spotlight-beam {
@@ -170,9 +170,9 @@ img {
   transform: translateX(-50%);
   background: linear-gradient(
     to bottom,
-    rgb(255 225 166 / 0.24),
-    rgb(255 210 125 / 0.14) 42%,
-    rgb(255 202 105 / 0.045) 78%,
+    rgb(23 107 145 / 0.22),
+    rgb(23 107 145 / 0.14) 42%,
+    rgb(23 107 145 / 0.05) 78%,
     transparent
   );
   filter: blur(28px);

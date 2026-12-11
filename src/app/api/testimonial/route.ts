@@ -156,16 +156,17 @@ export async function POST(request: NextRequest) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.CONTACT_TO_EMAIL;
+  const recipient = "info@practicecaresource.com";
   const sender = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !recipient || !sender) {
+  if (!apiKey || !sender) {
     return NextResponse.json(
       { message: "Review submission is not available right now. Please try again later." },
       { status: 503 },
     );
   }
 
+  try {
   const resend = new Resend(apiKey);
   const { data, error } = await resend.emails.send({
     from: sender,
@@ -180,7 +181,7 @@ export async function POST(request: NextRequest) {
       "Review:",
       parsed.data.review,
       "",
-      "The client confirmed this describes their own experience and agreed to be contacted to approve wording before publication.",
+      "The submitter confirmed this describes their own experience and agreed that it may be reviewed for possible publication.",
     ].join("\n"),
   });
 
@@ -192,8 +193,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  } catch {
+    console.error("CareSource review email delivery failed.");
+    return NextResponse.json(
+      { message: "We couldn't send your review right now. Please try again later." },
+      { status: 502 },
+    );
+  }
+
   return NextResponse.json({
     success: true,
-    message: "Thanks. Your review was sent to CareSource for review. We’ll contact you before publishing it.",
+    message: "Thanks. Your review was sent to info@practicecaresource.com for review. Submissions are reviewed before publication.",
   });
 }

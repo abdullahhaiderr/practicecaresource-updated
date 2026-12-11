@@ -56,7 +56,7 @@ export function ReviewSubmissionForm() {
         type: "success",
         message:
           result.message ??
-          "Thank you. Your review has been sent to CareSource for review.",
+          "Thank you. Your review has been sent to info@practicecaresource.com for review.",
       });
       form.reset();
     } catch {

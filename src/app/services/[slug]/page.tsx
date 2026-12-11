@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: service.title,
     description: service.description,
+    ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL(`/services/${slug}`, process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
     openGraph: {
       title: `${service.title} | CareSource`,
       description: service.description,

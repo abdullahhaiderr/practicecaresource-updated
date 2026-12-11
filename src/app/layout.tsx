@@ -26,6 +26,32 @@ const scriptFont = Caveat({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const normalizedSiteUrl = siteUrl?.replace(/\/+$/, "");
+
+const organizationStructuredData = normalizedSiteUrl
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${normalizedSiteUrl}/#organization`,
+          name: "Practice Care Source",
+          url: normalizedSiteUrl,
+          logo: `${normalizedSiteUrl}/logo.png`,
+          email: "info@practicecaresource.com",
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${normalizedSiteUrl}/#website`,
+          url: normalizedSiteUrl,
+          name: "Practice Care Source",
+          publisher: { "@id": `${normalizedSiteUrl}/#organization` },
+        },
+      ],
+    }
+  : null;
+
 export const metadata: Metadata = {
   title: {
     default: "CareSource | The source of care for your practice",
@@ -64,6 +90,14 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        {organizationStructuredData ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organizationStructuredData).replace(/</g, "\\u003c"),
+            }}
+          />
+        ) : null}
         <Navbar />
         {children}
         <Footer />

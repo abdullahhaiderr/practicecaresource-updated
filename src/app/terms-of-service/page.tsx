@@ -5,6 +5,7 @@ import { footerContact } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms for using the Practice Care Source website and its public information.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/terms-of-service", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 export default function TermsOfServicePage() {

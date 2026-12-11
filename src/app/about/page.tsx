@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "About CareSource",
   description:
     "Learn how CareSource brings medical billing and practice support together for US healthcare providers.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/about", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const values = [
@@ -192,7 +193,7 @@ export default function AboutPage() {
 
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             <ScrollReveal className="h-full">
-              <article className="card-accent-line h-full rounded-2xl border border-brand-accent/45 bg-brand-background/10 p-6 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-accent/75 hover:bg-brand-background/[0.13] motion-reduce:transition-none sm:p-8">
+              <article className="card-accent-line h-full rounded-2xl border border-brand-border bg-brand-background p-6 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-accent/50 hover:bg-brand-background-wash motion-reduce:transition-none sm:p-8">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-xl border border-brand-accent/15 bg-brand-peach/65 text-brand-accent-ink shadow-sm">
                     <ListChecks size={21} aria-hidden="true" />
@@ -213,7 +214,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.08} className="h-full">
-              <article className="card-accent-line h-full rounded-2xl border border-brand-accent/45 bg-brand-background/10 p-6 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-accent/75 hover:bg-brand-background/[0.13] motion-reduce:transition-none sm:p-8">
+              <article className="card-accent-line h-full rounded-2xl border border-brand-border bg-brand-background p-6 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-1 hover:border-brand-accent/50 hover:bg-brand-background-wash motion-reduce:transition-none sm:p-8">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-xl border border-brand-accent/15 bg-brand-peach/65 text-brand-accent-ink shadow-sm">
                     <Workflow size={21} aria-hidden="true" />

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "HIPAA & Security",
   description:
     "Learn how Practice Care Source distinguishes public website inquiries from separately arranged services involving protected health information.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/hipaa-security", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 export default function HIPAASecurityPage() {

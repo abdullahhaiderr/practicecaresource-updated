@@ -101,7 +101,7 @@ export function ContactForm({ compact = false, simple = false }: { compact?: boo
         type: "success",
         message:
           result.message ??
-          "Thanks for reaching out. Your message has been sent to CareSource.",
+          "Thanks for reaching out. Your message has been sent to info@practicecaresource.com.",
       });
       reset();
     } catch {

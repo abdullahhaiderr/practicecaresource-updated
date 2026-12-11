@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   title: "Medical Billing Specialties",
   description:
     "Explore medical billing and revenue cycle support for family practice, internal medicine, cardiology, orthopedics, dermatology, behavioral health, physical therapy, and pain management.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/specialties", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const specialties = [
@@ -161,15 +162,15 @@ export default function SpecialtiesPage() {
             {specialties.map(({ slug, name, description, icon: Icon }, index) => (
               <ScrollReveal key={slug} delay={index * 0.045} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-brand-border bg-brand-background shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-card-hover motion-reduce:transition-none">
-                  <div className="flex min-h-[5.5rem] items-center gap-4 bg-[#EAF4FE] px-5 py-4 text-brand-dark sm:min-h-[5.75rem]">
-                    <span className="grid size-11 shrink-0 place-items-center text-[#176B91] sm:size-12">
+                  <div className="flex min-h-[5.5rem] items-center gap-4 bg-brand-peach px-5 py-4 text-brand-dark sm:min-h-[5.75rem]">
+                    <span className="grid size-11 shrink-0 place-items-center text-brand-accent sm:size-12">
                       <Icon
                         className="size-10 sm:size-11"
                         strokeWidth={1.7}
                         aria-hidden="true"
                       />
                     </span>
-                    <h2 className="font-display text-lg font-semibold leading-tight text-[#153B58] sm:text-xl">
+                    <h2 className="font-display text-lg font-semibold leading-tight text-brand-dark-soft sm:text-xl">
                       {name}
                     </h2>
                   </div>
@@ -181,7 +182,7 @@ export default function SpecialtiesPage() {
                     <div className="mt-5">
                       <Link
                         href={`/contact?specialty=${slug}`}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-5 py-2.5 text-sm font-bold text-brand-background shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-accent-hover hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
                         aria-label={`Learn more about ${name}`}
                       >
                         Learn More

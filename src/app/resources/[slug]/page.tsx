@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   return {
     title: article.title,
     description: article.description,
+    ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL(`/resources/${slug}`, process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
     openGraph: {
       type: "article",
       title: article.title,

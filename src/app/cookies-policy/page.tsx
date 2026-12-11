@@ -5,6 +5,7 @@ import { CookieSettingsButton } from "@/components/cookie-consent";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "See how Practice Care Source uses cookies and manage your cookie choice.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/cookies-policy", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 export default function CookiesPolicyPage() {

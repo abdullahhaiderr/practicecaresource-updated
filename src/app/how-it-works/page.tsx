@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "How It Works",
   description:
     "See how Practice Care Source agrees on scope, coordinates handoffs, and works alongside US healthcare practices.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/how-it-works", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const processSteps = [

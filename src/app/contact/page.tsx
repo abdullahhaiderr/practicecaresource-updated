@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "Contact CareSource",
   description:
     "Contact CareSource to discuss medical billing and practice support for your team.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/contact", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const faqs = [

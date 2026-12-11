@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
     "Answers to common questions about Practice Care Source services, pricing, onboarding, communication, and website inquiries.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/faqs", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 const faqs = [

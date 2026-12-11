@@ -188,7 +188,7 @@ function ProcessSection() {
           {processSteps.map((step, index) => (
             <li key={step.number} className="relative">
               <ScrollReveal delay={index * 0.04} className="flex h-full">
-                <article className="card-accent-line h-full rounded-2xl border border-brand-border bg-[#eaf4ff] p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/50 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
+                <article className="card-accent-line h-full rounded-2xl border border-brand-border bg-brand-peach p-5 shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand-accent/50 hover:shadow-card-hover motion-reduce:transition-none sm:p-6">
                   <p className="font-display text-4xl font-semibold leading-none text-brand-accent-ink/70">{step.number}</p>
                   <h3 className="mt-6 font-display text-xl font-semibold leading-tight text-brand-dark">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-brand-slate">{step.description}</p>
@@ -218,7 +218,7 @@ function TestimonialCards() {
           <blockquote className="flex-1 overflow-hidden text-sm leading-relaxed text-brand-slate sm:text-base">
             “{quote}”
           </blockquote>
-          <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eaf4ff] p-3">
+          <div className="mt-4 flex items-center gap-3 rounded-xl bg-brand-peach p-3">
             <span
               className="grid size-[52px] shrink-0 place-items-center rounded-full bg-brand-accent/10 text-sm font-bold tracking-wide text-brand-accent-ink ring-2 ring-white"
               aria-hidden="true"
@@ -324,7 +324,7 @@ function ContactCta() {
     <section className="py-12 sm:py-14 lg:py-16" aria-label="Contact CareSource">
       <Container>
         <ScrollReveal>
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand-border bg-[#eaf4ff] px-5 py-8 text-brand-dark shadow-card sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-brand-border bg-brand-peach px-5 py-8 text-brand-dark shadow-card sm:px-8 sm:py-10 lg:px-12 lg:py-12">
             <div className="pointer-events-none absolute -right-16 -top-24 -z-10 size-72 rounded-full border-[3rem] border-brand-accent/15" aria-hidden="true" />
             <div className="relative grid gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
               <div className="lg:pt-3">

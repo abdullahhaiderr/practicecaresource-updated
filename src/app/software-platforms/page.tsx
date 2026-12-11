@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Software Platforms",
   description:
     "Explore EHR, EMR, practice management, billing, clearinghouse, and workspace platforms that Practice Care Source works across.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL ? { alternates: { canonical: new URL("/software-platforms", process.env.NEXT_PUBLIC_SITE_URL) } } : {}),
 };
 
 export default function SoftwarePlatformsPage() {

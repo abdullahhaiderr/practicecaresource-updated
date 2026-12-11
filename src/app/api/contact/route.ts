@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Resend } from "resend";
 import {
   contactFormCompactSchema,
-  contactFormSchema,
+  contactFormWithConsentSchema,
   contactFormSimpleSchema,
 } from "@/lib/contact-schema";
 
@@ -143,7 +143,7 @@ export async function POST(request: NextRequest) {
   }
 
   const parsed = z
-    .union([contactFormSchema, contactFormCompactSchema, contactFormSimpleSchema])
+    .union([contactFormWithConsentSchema, contactFormCompactSchema, contactFormSimpleSchema])
     .safeParse(body);
   if (!parsed.success) {
     const errors = Object.fromEntries(
@@ -162,16 +162,17 @@ export async function POST(request: NextRequest) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.CONTACT_TO_EMAIL;
+  const recipient = "info@practicecaresource.com";
   const sender = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !recipient || !sender) {
+  if (!apiKey || !sender) {
     return NextResponse.json(
       { message: "Contact email is not configured yet. Please try again later." },
       { status: 503 },
     );
   }
 
+  try {
   const resend = new Resend(apiKey);
   const { data, error } = await resend.emails.send({
     from: sender,
@@ -206,8 +207,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  } catch {
+    console.error("CareSource contact email delivery failed.");
+    return NextResponse.json(
+      { message: "We couldn't send your message right now. Please email us directly." },
+      { status: 502 },
+    );
+  }
+
   return NextResponse.json({
     success: true,
-    message: "Thanks for reaching out. Your message has been sent to CareSource.",
+    message: "Thanks for reaching out. Your message has been sent to info@practicecaresource.com.",
   });
 }
