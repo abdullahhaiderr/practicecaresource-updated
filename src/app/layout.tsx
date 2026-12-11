@@ -53,6 +53,7 @@ const organizationStructuredData = normalizedSiteUrl
   : null;
 
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
     default: "CareSource | The source of care for your practice",
     template: "%s | CareSource",
